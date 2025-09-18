@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visa Check – Replica Site</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Hero Section with Canada Flag Background -->
+  <section class="relative h-72">
+    <img src="https://flagcdn.com/w1280/ca.png" alt="Canada Flag" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center">
+      <h1 class="text-4xl text-white font-bold">Visa Status Checker</h1>
+      <p class="text-white mt-2">Select your visa type to check status</p>
+    </div>
+  </section>
+
+  <!-- 3 Steps Section -->
+  <section class="py-12 max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+      <div class="p-6 bg-white rounded-2xl shadow">
+        <h3 class="font-bold text-xl">Step 1</h3>
+        <p>Select Visa Type</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow">
+        <h3 class="font-bold text-xl">Step 2</h3>
+        <p>Enter Reference & Passport No</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow">
+        <h3 class="font-bold text-xl">Step 3</h3>
+        <p>Get Your PDF</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="py-12 bg-white">
+    <div class="max-w-lg mx-auto bg-gray-100 p-8 rounded-2xl shadow">
+      <form id="visaForm" class="space-y-4">
+        <div>
+          <label class="block mb-1 font-semibold">Visa Type</label>
+          <select id="visaType" class="w-full p-2 rounded-xl border">
+            <option value="">-- Select Visa Type --</option>
+            <option>Student Visa</option>
+            <option>Visit Visa</option>
+            <option>Work Permit</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 font-semibold">Reference Number</label>
+          <input id="refNo" type="text" class="w-full p-2 rounded-xl border" placeholder="E.g. E975432100" />
+        </div>
+        <div>
+          <label class="block mb-1 font-semibold">Passport Number</label>
+          <input id="passNo" type="text" class="w-full p-2 rounded-xl border" placeholder="E.g. FC7122811" />
+        </div>
+        <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-xl font-semibold">Check Status</button>
+      </form>
+      <p id="message" class="mt-4 text-center text-red-600"></p>
+    </div>
+  </section>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const records = [
+      {
+        visaType: "Work Permit",
+        refNo: "4220115403513",
+        passNo: "BC9103513",
+        pdfLink: "https://drive.google.com/file/d/1TdNSn0lqm2yqNsufw8BO0z6o0vAwEKCy/view?usp=sharing"
+      }
+      // Add more entries here
+    ];
+
+    document.getElementById("visaForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const type = document.getElementById("visaType").value.trim();
+      const ref = document.getElementById("refNo").value.trim();
+      const pass = document.getElementById("passNo").value.trim();
+      const messageEl = document.getElementById("message");
+      messageEl.textContent = "";
+
+      const found = records.find(r =>
+        r.visaType === type && r.refNo === ref && r.passNo === pass
+      );
+
+      if (found) {
+        window.open(found.pdfLink, "_blank");
+      } else {
+        messageEl.textContent = "Record not found. Please check your inputs.";
+      }
+    });
+  </script>
+
+</body>
+</html>
